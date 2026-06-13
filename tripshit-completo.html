@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIP SHIT</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background-color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* PÁGINA 1 */
+  .page1 {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: calc(33px * 1.2 * 2);
+  }
+
+  .hidden-btn {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    background: transparent;
+    border: none;
+    cursor: default;
+    text-decoration: none;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.3s, background 0.3s;
+    z-index: 10;
+  }
+
+  .hidden-btn:hover {
+    opacity: 1;
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .line {
+    font-size: 33px;
+    font-weight: 700;
+    color: #000000;
+    background-color: #ffffff;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  /* PÁGINA 2 */
+  .page2 {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .content {
+    font-size: 15px;
+    font-weight: 700;
+    color: #000000;
+    background-color: #ffffff;
+    padding: 2rem;
+    max-width: 700px;
+    line-height: 1.8;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* NAVEGACIÓN */
+  .btn-back {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    background: transparent;
+    border: none;
+    cursor: default;
+    opacity: 0;
+    transition: opacity 0.3s, background 0.3s;
+    z-index: 10;
+  }
+
+  .btn-back:hover {
+    opacity: 1;
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* OCULTAR/MOSTRAR PÁGINAS */
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+  <!-- PÁGINA 1 -->
+  <div id="page1" class="page1">
+    <button class="hidden-btn" onclick="goToPage2()"></button>
+    <span class="line">01/01/27</span>
+    <span class="line">TRIP SHIT 25/07</span>
+  </div>
+
+  <!-- PÁGINA 2 -->
+  <div id="page2" class="page2 hidden">
+    <button class="btn-back" onclick="goToPage1()"></button>
+    <div class="content">
+      RW4gYWxndW5hIHBhcnRlLCBlbnRyZSBlbCBhemFyIHkgZWwgbWlzdGVyaW8sIHNlIGRlc2xpemEgbGEgaW1hZ2luYWNpw7NuLCBsYSBsaWJlcnRhZCB0b3RhbCBkZWwgaG9tYnJlLiBMYSBpbWFnaW5hY2nDs24gZXMgbnVlc3RybyBwcmltZXIgcHJpdmlsZWdpbywgaW5leHBsaWNhYmxlIGNvbW8gZWwgYXphciBxdWUgbGEgcHJvdm9jYS4gRXMgbGEgZmVsaWNpZGFkIGRlIGxvIGluZXNwZXJhZG8u
+    </div>
+  </div>
+
+  <script>
+    function goToPage2() {
+      document.getElementById('page1').classList.add('hidden');
+      document.getElementById('page2').classList.remove('hidden');
+    }
+
+    function goToPage1() {
+      document.getElementById('page2').classList.add('hidden');
+      document.getElementById('page1').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
